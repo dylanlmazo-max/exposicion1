@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto MZ</title>
+    
+    <!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Carga de las fuentes: Playfair Display (Serif) e Inter (Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Configuración de Tailwind para usar las nuevas fuentes -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        // 'sans' será Inter
+                        sans: ['Inter', 'sans-serif'],
+                        // 'serif' será Playfair Display
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Aplicamos Inter 'light' como fuente base del cuerpo */
+        body {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300; /* Usamos el peso 'light' */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white overflow-x-hidden font-sans"> <!-- Aplicamos 'font-sans' (Inter) al body -->
+
+    <!-- 1. CONTENEDOR DE IMÁGENES DE FONDO -->
+    <div id="background-container" class="fixed inset-0 w-full h-full -z-10">
+        <!-- Estas son las URLs de Imgur que me pasaste -->
+        <img src="https://i.imgur.com/dvRBCxU.jpeg" alt="Render fachada de día" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-100">
+        <img src="https://i.imgur.com/WswHCwE.jpeg" alt="Render fachada de noche" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-0">
+        <img src="https://i.imgur.com/kh4JsoV.jpeg" alt="Render frente con auto" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-0">
+        <img src="https://i.imgur.com/6Mtzw0V.jpeg" alt="Render sala de estar" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-0">
+        <img src="https://i.imgur.com/tTi5RQO.jpeg" alt="Render cocina y comedor" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-0">
+        <img src="https://i.imgur.com/whgvREv.jpeg" alt="Render jardín trasero (patio)" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out opacity-0">
+    </div>
+
+    <!-- 2. CONTENIDO DE LA PÁGINA (SCROLL) -->
+    <main class="relative z-20">
+
+        <!-- Sección 0: Héroe -->
+        <section class="h-screen min-h-[600px] flex flex-col justify-center items-center text-center p-8 content-section" data-img-index="0">
+            <div class="bg-black/70 backdrop-blur-sm p-6 md:p-10 rounded-lg max-w-2xl mx-auto">
+                <h1 class="font-serif text-5xl md:text-7xl font-bold mb-4 tracking-wide">Proyecto MZ</h1>
+                <p class="text-xl md:text-2xl">La arquitectura del mañana, hoy.</p>
+            </div>
+            
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+                <svg class="w-8 h-8 text-white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
+                    <path d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- SEPARADOR 1: Muestra Fondo 1 (Noche) -->
+        <section class="h-screen content-section" data-img-index="1"></section>
+        
+        <!-- Sección 1: Contenido de Noche -->
+        <section class="min-h-screen flex flex-col justify-center items-center p-8 md:p-16">
+            <div class="bg-black/70 backdrop-blur-sm p-6 md:p-10 rounded-lg max-w-2xl mx-auto mb-8">
+                <h2 class="font-serif text-3xl md:text-4xl font-semibold mb-4 tracking-wide">Cuando Cae el Sol</h2>
+                <p class="text-lg md:text-xl">La luz no solo ilumina, define. Creamos una atmósfera que te da la bienvenida a casa, transformando la noche en un espectáculo.</p>
+            </div>
+            
+            <div class="w-full max-w-4xl bg-gray-950 p-4 rounded-lg shadow-xl">
+                <img src="https://i.imgur.com/WswHCwE.jpeg" alt="Render fachada de noche" class="w-full h-auto max-h-[60vh] object-contain rounded-md mx-auto">
+            </div>
+        </section>
+
+        <!-- SEPARADOR 2: Muestra Fondo 2 (Auto) -->
+        <section class="h-screen content-section" data-img-index="2"></section>
+
+        <!-- Sección 2: Contenido de Auto -->
+        <section class="min-h-screen flex flex-col justify-center items-center p-8 md:p-16">
+            <div class="bg-black/70 backdrop-blur-sm p-6 md:p-10 rounded-lg max-w-2xl mx-auto mb-8">
+                <h2 class="font-serif text-3xl md:text-4xl font-semibold mb-4 tracking-wide">Llegar a Casa</h2>
+                <p class="text-lg md:text-xl">Cada línea está pensada. Un acceso que combina la elegancia del diseño con la simpleza de lo cotidiano. El lujo de la funcionalidad.</p>
+            </div>
+            
+            <div class="w-full max-w-4xl bg-gray-950 p-4 rounded-lg shadow-xl">
+                <img src="https://i.imgur.com/kh4JsoV.jpeg" alt="Render frente con auto" class="w-full h-auto max-h-[60vh] object-contain rounded-md mx-auto">
+            </div>
+        </section>
+
+        <!-- SEPARADOR 3: Muestra Fondo 3 (Sala) -->
+        <section class="h-screen content-section" data-img-index="3"></section>
+
+        <!-- Sección 3: Contenido de Sala -->
+        <section class="min-h-screen flex flex-col justify-center items-center p-8 md:p-16">
+            <div class="bg-black/70 backdrop-blur-sm p-6 md:p-10 rounded-lg max-w-2xl mx-auto mb-8">
+                <h2 class="font-serif text-3xl md:text-4xl font-semibold mb-4 tracking-wide">El Corazón de la Casa</h2>
+                <p class="text-lg md:text-xl">Un espacio central bañado en luz. La doble altura no es solo diseño, es una sensación de libertad. Es el lienzo perfecto para tus mañanas de sol, tus tardes de relax y el escenario de tu vida.</p>
+            </div>
+            
+            <div class="w-full max-w-4xl bg-gray-950 p-4 rounded-lg shadow-xl">
+                <img src="https://i.imgur.com/6Mtzw0V.jpeg" alt="Render sala de estar" class="w-full h-auto max-h-[60vh] object-contain rounded-md mx-auto">
+            </div>
+        </section>
+
+        <!-- SEPARADOR 4: Muestra Fondo 4 (Comedor) -->
+        <section class="h-screen content-section" data-img-index="4"></section>
+
+        <!-- Sección 4: Contenido de Comedor -->
+        <section class="min-h-screen flex flex-col justify-center items-center p-8 md:p-16">
+            <div class="bg-black/70 backdrop-blur-sm p-6 md:p-10 rounded-lg max-w-2xl mx-auto mb-8">
+                <h2 class="font-serif text-3xl md:text-4xl font-semibold mb-4 tracking-wide">El Sabor del Encuentro</h2>
+                <p class="text-lg md:text-xl">Un diseño que fluye y conecta. La cocina se integra al comedor para que nadie se quede afuera de la charla. Pensado para el café de la mañana, las tareas con los chicos y las cenas que se alargan.</p>
+            </div>
+            
+            <div class="w-full max-w-4xl bg-gray-950 p-4 rounded-lg shadow-xl">
+                <img src="https://i.imgur.com/tTi5RQO.jpeg" alt="Render cocina y comedor" class="w-full h-auto max-h-[60vh] object-contain rounded-md mx-auto">
+            </div>
+        </section>
+
+        <!-- SEPARADOR 5: Muestra Fondo 5 (Patio) -->
+        <section class="h-screen content-section" data-img-index="5"></section>
+
+        <!-- Sección 5: Contenido de Patio -->
+        <section class="min-h-screen flex flex-col justify-center items-center p-8 md:p-16">
+            <div class="bg-black/70 backdrop-blur-sm p-6 md:p-10 rounded-lg max-w-2xl mx-auto mb-8">
+                <h2 class="font-serif text-3xl md:text-4xl font-semibold mb-4 tracking-wide">El Fuego Reúne</h2>
+                <p class="text-lg md:text-xl">Rompemos la barrera entre adentro y afuera. Este es tu refugio, el escenario perfecto para lo que más importa: el asado del domingo, las rondas de truco y las charlas con amigos. Un espacio pensado para celebrar la vida.</p>
+            </div>
+            
+            <div class="w-full max-w-4xl bg-gray-950 p-4 rounded-lg shadow-xl">
+                <img src="https://i.imgur.com/whgvREv.jpeg" alt="Render jardín trasero (patio)" class="w-full h-auto max-h-[60vh] object-contain rounded-md mx-auto">
+            </div>
+        </section>
+
+        <!-- Sección 6: Contacto (VERSIÓN FINAL MINIMALISTA) -->
+        <section class="h-96 flex flex-col justify-center items-center text-center p-8 bg-black/90 backdrop-blur-md">
+            <h2 class="font-serif text-4xl font-bold mb-6 tracking-wide">Proyecto MZ</h2>
+            <a 
+                href="https://www.instagram.com/dylanmazo_" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="font-sans text-2xl font-semibold text-white bg-white/10 px-6 py-3 rounded-lg hover:bg-white/20 transition-colors duration-300"
+            >
+                @dylanmazo_
+            </a>
+        </section>
+
+    </main>
+
+    <!-- 3. SCRIPT DE JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bgImages = document.querySelectorAll('#background-container img');
+            const sections = document.querySelectorAll('.content-section'); 
+            
+            const options = {
+                root: null, 
+                rootMargin: '0px',
+                threshold: 0.5 
+            };
+
+            const observerCallback = (entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const imgIndex = parseInt(entry.target.dataset.imgIndex, 10);
+                        const currentActiveImage = document.querySelector('#background-container img.opacity-100');
+                        
+                        if (currentActiveImage) {
+                            currentActiveImage.classList.replace('opacity-100', 'opacity-0');
+                        }
+                        
+                        const newActiveImage = bgImages[imgIndex];
+                        if (newActiveImage) {
+                            newActiveImage.classList.replace('opacity-0', 'opacity-100');
+                        }
+                    }
+                });
+            };
+
+            const observer = new IntersectionObserver(observerCallback, options);
+            
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+
+</body>
+</html> 
